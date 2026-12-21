@@ -63,6 +63,7 @@ export function parseRecipe(fileName, text) {
     name: h1 ? h1[1] : stripMd(fileName),
     tags: parseTags(fm.tags),
     category: scalar(fm.category),
+    added: /^\d{4}-\d{2}-\d{2}$/.test(scalar(fm.pridano) ?? '') ? scalar(fm.pridano) : null,
     video: scalar(fm.video),
     url: scalar(fm.url),
     ingredients,

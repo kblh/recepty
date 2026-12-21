@@ -180,8 +180,17 @@ a.tag { min-height: 44px; }
 
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border-strong); overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
-.tab { flex: none; min-height: 44px; padding: 0 18px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--fg2); font: 500 15px var(--font-body); cursor: pointer; }
+.tab { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--fg2); font: 500 15px var(--font-body); cursor: pointer; }
 .tab:hover { color: var(--fg1); }
 .tab[aria-selected="true"] { color: var(--fg1); border-bottom-color: var(--deco); }
-.tab-panel, .tab-all { display: flex; flex-direction: column; gap: 24px; }
+.tab-panel { display: flex; flex-direction: column; gap: 24px; }
+.controls { display: flex; flex-direction: column; gap: 16px; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-btn { display: inline-flex; align-items: center; gap: 8px; }
+.filter-btn svg { transition: transform .15s; }
+.filter-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.filter-panel .chips { flex-wrap: wrap; overflow: visible; margin: 0; padding: 2px 0; }
+.sort { display: flex; align-items: center; gap: 10px; margin-top: -8px; font-size: 14px; color: var(--fg2); }
+.sort__select { height: 44px; padding: 0 12px; border-radius: var(--radius-input); border: 1px solid var(--border-strong); background: var(--card); color: var(--fg1); font: 400 15px var(--font-body); }
+@media (prefers-reduced-motion: reduce) { .filter-btn svg { transition: none; } }
 .tab-panel:focus-visible { outline-offset: 4px; }

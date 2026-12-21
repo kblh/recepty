@@ -2,32 +2,36 @@ import { el } from '../ui/dom.js';
 import { renderHeader } from '../ui/header.js';
 import { renderFooter } from '../ui/footer.js';
 import { recipeGrid } from '../ui/card.js';
-import { iconSearch, iconClose, sunburst, divider } from '../ui/icons.js';
-import { filterRecipes, recipeOfTheDay } from '../filters.js';
+import { iconSearch, iconClose, iconHeart, iconList, iconClock, iconChevron, sunburst, divider } from '../ui/icons.js';
+import { filterRecipes, sortRecipes, recipeOfTheDay } from '../filters.js';
 import { countLabel } from '../plural.js';
 import { prefs } from '../prefs.js';
 import { routeHref } from '../router.js';
 import { pickGreeting } from '../greetings.js';
 
-// Filter state lives at module level, so coming back from a detail keeps the search and chips.
-const state = { query: '', course: null, cuisine: null, tab: 'all' };
-const TABS = [['recent', 'Poslední'], ['favorites', 'Oblíbené'], ['all', 'Všechny recepty']];
+// View state lives at module level, so coming back from a detail keeps the search, filters, sort and tab.
+const state = { query: '', course: null, cuisine: null, tab: 'all', sort: 'az', seed: 1 };
+const TABS = [['all', 'Všechny recepty', iconList], ['favorites', 'Oblíbené', iconHeart], ['recent', 'Poslední', iconClock]];
+const SORTS = [['az', 'A–Z'], ['newest', 'Od nejnovějších'], ['simple', 'Nejméně surovin'], ['random', 'Náhodně']];
+const EMPTY = {
+  all: 'Nic jsme nenašli.',
+  favorites: 'Zatím nemáte žádné oblíbené recepty. Srdíčko najdete na detailu receptu.',
+  recent: 'Zatím jste neotevřeli žádný recept.',
+};
 
 const greeting = pickGreeting();
 const isMac = /Mac|iPhone|iPad/.test(globalThis.navigator?.platform ?? '');
 
-// Cmd/Ctrl+K: show the "all recipes" tab and focus the search field; from another page go home first.
-let current = null; // { input, showTab, tablist } of the home view on screen
+// Cmd/Ctrl+K: focus the search field (it sits above the tabs and works on all of them); from another page go home first.
+let current = null; // { input } of the home view on screen
 let pendingSearch = false;
 function focusSearch() {
-  if (!current?.tablist.isConnected) return false; // the input itself is detached while another tab shows
-  current.showTab('all', false);
+  if (!current?.input.isConnected) return false;
   current.input.focus();
   current.input.select();
   return true;
 }
 export function openSearch() {
-  state.tab = 'all';
   if (focusSearch()) return;
   pendingSearch = true;
   if (globalThis.location.hash === '' || globalThis.location.hash === '#/') return;
@@ -45,34 +49,69 @@ const byCount = (a, b) => b.recipes.length - a.recipes.length || a.name.localeCo
 function chipRow(label, allLabel, types, selected, onPick) {
   const chip = (text, id) => el('button', {
     type: 'button', class: `chip ${selected === id ? 'btn-filled' : 'btn-outline'}`,
-    'aria-pressed': String(selected === id), 'data-group': label, 'data-id': id ?? '', onclick: () => onPick(id),
+    'aria-pressed': String(selected === id), onclick: () => onPick(id),
   }, text);
   return el('div', { class: 'chips', role: 'group', 'aria-label': label },
     chip(allLabel, null), ...types.map((t) => chip(t.name, t.id)));
 }
 
 export function renderHome(route, store) {
-  const courses = store.types.filter((t) => t.family === 'course').sort(byCount);
-  const cuisines = store.types.filter((t) => t.family === 'cuisine').sort(byCount);
+  const groups = [
+    { key: 'course', label: 'Druh jídla', all: 'Všechny druhy', types: store.types.filter((t) => t.family === 'course').sort(byCount) },
+    { key: 'cuisine', label: 'Kuchyně', all: 'Všechny kuchyně', types: store.types.filter((t) => t.family === 'cuisine').sort(byCount) },
+  ];
   const daily = recipeOfTheDay(store.recipes, new Date());
+  const listOf = (ids) => ids.map((id) => store.recipeById.get(id)).filter(Boolean);
+  const sources = {
+    all: () => store.recipes,
+    favorites: () => listOf(prefs.getFavorites().reverse()), // newest favorite first
+    recent: () => listOf(prefs.getRecent()),
+  };
 
+  // Filters: two buttons; the full list of options only opens on click.
+  let open = null;
   const filters = el('div', { class: 'filters' });
-  const results = el('section', { class: 'results' });
-
-  function update() {
-    // Rebuilding the chips drops the focused one; put focus back on the same chip afterwards.
-    const f = document.activeElement;
-    const keep = f && filters.contains(f) ? { group: f.dataset.group, id: f.dataset.id } : null;
+  function renderFilters(focusKey) {
+    const btn = (g) => {
+      const sel = state[g.key], isOpen = open === g.key;
+      return el('button', {
+        type: 'button', class: `chip filter-btn ${sel ? 'btn-filled' : 'btn-outline'}`, 'data-group': g.key,
+        'aria-expanded': String(isOpen), 'aria-controls': `filter-${g.key}`,
+        onclick: () => { open = isOpen ? null : g.key; renderFilters(g.key); },
+      }, el('span', {}, sel ? store.typeById.get(sel).name : g.all), iconChevron());
+    };
+    const g = groups.find((x) => x.key === open);
     filters.replaceChildren(
-      chipRow('Typ jídla', 'Vše', courses, state.course, (id) => { state.course = id; update(); }),
-      chipRow('Kuchyně', 'Všechny kuchyně', cuisines, state.cuisine, (id) => { state.cuisine = id; update(); }));
-    if (keep) [...filters.querySelectorAll('button')].find((b) => b.dataset.group === keep.group && b.dataset.id === keep.id)?.focus();
-    const list = filterRecipes(store.recipes, state);
-    const heading = state.course ? store.typeById.get(state.course).name : 'Všechny recepty';
-    results.replaceChildren(
-      el('div', { class: 'results__head' }, el('h2', {}, heading), el('span', { class: 'results__count', role: 'status' }, countLabel(list.length))),
-      recipeGrid(list, store.typeById, 'Nic jsme nenašli. Zkuste jiné slovo nebo kategorii.'));
+      el('div', { class: 'filter-row' }, ...groups.map(btn)),
+      g ? el('div', { class: 'filter-panel', id: `filter-${g.key}` },
+        chipRow(g.label, g.all, g.types, state[g.key], (id) => { state[g.key] = id; open = null; renderFilters(g.key); update(); })) : null);
+    if (focusKey) filters.querySelector(`[data-group="${focusKey}"]`)?.focus();
   }
+  filters.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && open) { const k = open; open = null; renderFilters(k); }
+  });
+
+  const panel = el('div', { class: 'tab-panel', role: 'tabpanel', tabindex: '0' });
+  function renderPanel() {
+    const keepSort = document.activeElement?.id === 'sort';
+    const src = sources[state.tab]();
+    let list = filterRecipes(src, state);
+    if (state.tab === 'all') list = sortRecipes(list, state.sort, state.seed);
+    const label = TABS.find(([id]) => id === state.tab)[1];
+    const sort = state.tab === 'all' ? el('div', { class: 'sort' },
+      el('label', { for: 'sort' }, 'Řadit'),
+      el('select', { id: 'sort', class: 'sort__select', onchange: (e) => {
+        state.sort = e.target.value;
+        if (state.sort === 'random') state.seed = Date.now();
+        renderPanel();
+      } }, ...SORTS.map(([v, text]) => el('option', { value: v, selected: v === state.sort }, text)))) : null;
+    panel.replaceChildren(
+      el('div', { class: 'results__head' }, el('h2', {}, label), el('span', { class: 'results__count', role: 'status' }, countLabel(list.length))),
+      sort,
+      recipeGrid(list, store.typeById, src.length ? 'Nic jsme nenašli. Zkuste jiné slovo nebo filtr.' : EMPTY[state.tab]));
+    if (keepSort) document.getElementById('sort')?.focus();
+  }
+  const update = renderPanel;
 
   let timer;
   const input = el('input', { id: 'hledat', type: 'search', class: 'search__input', placeholder: 'Třeba knedlíky…', value: state.query, autocomplete: 'off',
@@ -81,20 +120,12 @@ export function renderHome(route, store) {
   const kbdHint = el('kbd', { class: 'search__kbd', 'aria-hidden': 'true', hidden: !!state.query }, isMac ? '⌘K' : 'Ctrl K');
   const clearBtn = el('button', { type: 'button', class: 'search__clear', 'aria-label': 'Vymazat hledání', hidden: !state.query,
     onclick: () => { clearTimeout(timer); input.value = ''; state.query = ''; clearBtn.hidden = true; kbdHint.hidden = false; update(); input.focus(); } }, iconClose());
-  update();
 
-  const allPanel = el('div', { class: 'tab-all' },
+  const controls = el('div', { class: 'controls' },
     el('div', { class: 'search' }, el('label', { for: 'hledat', class: 'eyebrow' }, 'Hledat recept'),
       el('div', { class: 'search__field' }, el('span', { class: 'search__icon' }, iconSearch()), input, kbdHint, clearBtn)),
-    filters, results);
+    filters);
 
-  const listOf = (ids) => ids.map((id) => store.recipeById.get(id)).filter(Boolean);
-  const panels = {
-    recent: () => recipeGrid(listOf(prefs.getRecent()), store.typeById, 'Zatím jste neotevřeli žádný recept.'),
-    favorites: () => recipeGrid(listOf(prefs.getFavorites().reverse()), store.typeById, 'Zatím nemáte žádné oblíbené recepty. Srdíčko najdete na detailu receptu.'),
-    all: () => allPanel,
-  };
-  const panel = el('div', { class: 'tab-panel', role: 'tabpanel', tabindex: '0' });
   const tablist = el('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Recepty' });
   function showTab(id, focus) {
     state.tab = id;
@@ -103,10 +134,10 @@ export function renderHome(route, store) {
       b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
       if (on) { panel.setAttribute('aria-labelledby', b.id); if (focus) b.focus(); }
     }
-    panel.replaceChildren(panels[id]());
+    renderPanel();
   }
-  tablist.append(...TABS.map(([id, label]) => el('button', {
-    type: 'button', role: 'tab', class: 'tab', id: `tab-${id}`, 'data-tab': id,
+  tablist.append(...TABS.map(([id, label, icon]) => el('button', {
+    type: 'button', role: 'tab', class: 'tab', id: `tab-${id}`, 'data-tab': id, 'aria-label': label, title: label,
     onclick: () => showTab(id, false),
     onkeydown: (e) => {
       const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
@@ -116,9 +147,10 @@ export function renderHome(route, store) {
         showTab(TABS[i][0], true);
       }
     },
-  }, label)));
+  }, icon())));
+  renderFilters();
   showTab(state.tab, false);
-  current = { input, showTab, tablist };
+  current = { input };
 
   return el('div', { class: 'page' },
     renderHeader(),
@@ -128,5 +160,5 @@ export function renderHome(route, store) {
     daily ? el('a', { class: 'card-featured', href: routeHref({ name: 'recipe', id: daily.id }) },
       el('p', { class: 'eyebrow' }, 'Recept dne'), el('h2', {}, daily.name),
       daily.tags.length ? el('p', { class: 'featured__tags' }, daily.tags.map((t) => store.typeById.get(t)?.name).filter(Boolean).join(' · ')) : null) : null,
-    tablist, panel, renderFooter());
+    controls, tablist, panel, renderFooter());
 }

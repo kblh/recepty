@@ -30,3 +30,29 @@ test('recipeOfTheDay is stable per day, changes over days, null for empty', () =
   assert.ok(seen.size > 1);
   assert.equal(recipeOfTheDay([], d), null);
 });
+
+import { sortRecipes } from '../public/app/filters.js';
+const S = (id, name, added = null, n = 0) => ({ id, name, added, ingredients: Array.from({ length: n }, () => ({})) });
+const sample = [S('b', 'Řízek', '2026-01-05', 6), S('a', 'Ananas', null, 2), S('c', 'Čočka', '2026-03-01', 4), S('d', 'Dort', '2026-03-01', 2)];
+
+test('sortRecipes az uses Czech collation and does not mutate input', () => {
+  const copy = [...sample];
+  assert.deepEqual(ids(sortRecipes(sample, 'az')), ['a', 'c', 'd', 'b']);
+  assert.deepEqual(sample, copy);
+});
+test('sortRecipes newest: latest date first, ties by name, undated last', () => {
+  assert.deepEqual(ids(sortRecipes(sample, 'newest')), ['c', 'd', 'b', 'a']);
+});
+test('sortRecipes simple: fewest ingredients first, ties by name', () => {
+  assert.deepEqual(ids(sortRecipes(sample, 'simple')), ['a', 'd', 'c', 'b']);
+});
+test('sortRecipes random is a seeded permutation', () => {
+  const big = Array.from({ length: 30 }, (_, i) => S(`r${i}`, `R${i}`));
+  const a = ids(sortRecipes(big, 'random', 1)), b = ids(sortRecipes(big, 'random', 1)), c = ids(sortRecipes(big, 'random', 2));
+  assert.deepEqual(a, b);
+  assert.notDeepEqual(a, c);
+  assert.deepEqual([...a].sort(), ids(big).sort());
+});
+test('sortRecipes unknown mode keeps order', () => {
+  assert.deepEqual(ids(sortRecipes(sample, 'nope')), ids(sample));
+});

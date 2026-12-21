@@ -64,7 +64,7 @@ export function buildData(recipeFiles, ingredientFiles) {
       return { ref: hit.id, refKind: hit.kind, name: (m[2] ?? m[1]).trim(), text: plain(m[3]).trim() };
     });
     return {
-      id, name: src.name, tags, video: src.video, url: src.url, ingredients: ings,
+      id, name: src.name, tags, added: src.added, video: src.video, url: src.url, ingredients: ings,
       steps: src.steps.map((s) => blocks(s, `${fileName} (postup)`)),
       notes: blocks(src.notes, `${fileName} (poznámky)`),
       search: fold([src.name, ...ings.map((i) => `${i.name} ${i.text}`)].join(' ')),

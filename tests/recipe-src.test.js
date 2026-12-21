@@ -57,3 +57,9 @@ test('Final: numbered paragraphs separated by blank lines lose their duplicate n
 test('Final: a plain multi-line paragraph stays one step', () => {
   assert.deepEqual(parseRecipe('R.md', mk('tags: []', 'Řádek jedna\nřádek dvě')).steps, ['Řádek jedna\nřádek dvě']);
 });
+
+test('parseRecipe reads optional pridano date (YYYY-MM-DD only)', () => {
+  assert.equal(parseRecipe('R.md', mk('pridano: 2026-02-03\ntags: []', 'A')).added, '2026-02-03');
+  assert.equal(parseRecipe('R.md', mk('pridano: včera\ntags: []', 'A')).added, null);
+  assert.equal(parseRecipe('R.md', mk('tags: []', 'A')).added, null);
+});
