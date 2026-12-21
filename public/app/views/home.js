@@ -7,10 +7,38 @@ import { filterRecipes, recipeOfTheDay } from '../filters.js';
 import { countLabel } from '../plural.js';
 import { prefs } from '../prefs.js';
 import { routeHref } from '../router.js';
+import { pickGreeting } from '../greetings.js';
 
 // Filter state lives at module level, so coming back from a detail keeps the search and chips.
 const state = { query: '', course: null, cuisine: null, tab: 'all' };
 const TABS = [['recent', 'Poslední'], ['favorites', 'Oblíbené'], ['all', 'Všechny recepty']];
+
+const greeting = pickGreeting();
+const isMac = /Mac|iPhone|iPad/.test(globalThis.navigator?.platform ?? '');
+
+// Cmd/Ctrl+K: show the "all recipes" tab and focus the search field; from another page go home first.
+let current = null; // { input, showTab, tablist } of the home view on screen
+let pendingSearch = false;
+function focusSearch() {
+  if (!current?.tablist.isConnected) return false; // the input itself is detached while another tab shows
+  current.showTab('all', false);
+  current.input.focus();
+  current.input.select();
+  return true;
+}
+export function openSearch() {
+  state.tab = 'all';
+  if (focusSearch()) return;
+  pendingSearch = true;
+  if (globalThis.location.hash === '' || globalThis.location.hash === '#/') return;
+  globalThis.location.hash = '#/';
+}
+// Called by main.js after a route has rendered (it moves focus to the heading, which would undo ours).
+export function applyPendingSearch() {
+  if (!pendingSearch) return;
+  pendingSearch = false;
+  focusSearch();
+}
 
 const byCount = (a, b) => b.recipes.length - a.recipes.length || a.name.localeCompare(b.name, 'cs');
 
@@ -48,15 +76,16 @@ export function renderHome(route, store) {
 
   let timer;
   const input = el('input', { id: 'hledat', type: 'search', class: 'search__input', placeholder: 'Třeba knedlíky…', value: state.query, autocomplete: 'off',
-    oninput: (e) => { clearBtn.hidden = !e.target.value; clearTimeout(timer); timer = setTimeout(() => { state.query = e.target.value; update(); }, 100); } });
+    oninput: (e) => { clearBtn.hidden = !e.target.value; kbdHint.hidden = !!e.target.value; clearTimeout(timer); timer = setTimeout(() => { state.query = e.target.value; update(); }, 100); } });
   input.value = state.query;
+  const kbdHint = el('kbd', { class: 'search__kbd', 'aria-hidden': 'true', hidden: !!state.query }, isMac ? '⌘K' : 'Ctrl K');
   const clearBtn = el('button', { type: 'button', class: 'search__clear', 'aria-label': 'Vymazat hledání', hidden: !state.query,
-    onclick: () => { clearTimeout(timer); input.value = ''; state.query = ''; clearBtn.hidden = true; update(); input.focus(); } }, iconClose());
+    onclick: () => { clearTimeout(timer); input.value = ''; state.query = ''; clearBtn.hidden = true; kbdHint.hidden = false; update(); input.focus(); } }, iconClose());
   update();
 
   const allPanel = el('div', { class: 'tab-all' },
     el('div', { class: 'search' }, el('label', { for: 'hledat', class: 'eyebrow' }, 'Hledat recept'),
-      el('div', { class: 'search__field' }, el('span', { class: 'search__icon' }, iconSearch()), input, clearBtn)),
+      el('div', { class: 'search__field' }, el('span', { class: 'search__icon' }, iconSearch()), input, kbdHint, clearBtn)),
     filters, results);
 
   const listOf = (ids) => ids.map((id) => store.recipeById.get(id)).filter(Boolean);
@@ -89,11 +118,12 @@ export function renderHome(route, store) {
     },
   }, label)));
   showTab(state.tab, false);
+  current = { input, showTab, tablist };
 
   return el('div', { class: 'page' },
     renderHeader(),
     el('section', { class: 'hero' }, sunburst(),
-      el('p', { class: 'eyebrow' }, 'Kuchařka na každý den'),
+      el('p', { class: 'eyebrow' }, greeting),
       el('h1', {}, 'Co dnes uvaříme?'), divider()),
     daily ? el('a', { class: 'card-featured', href: routeHref({ name: 'recipe', id: daily.id }) },
       el('p', { class: 'eyebrow' }, 'Recept dne'), el('h2', {}, daily.name),

@@ -54,3 +54,14 @@ test('build() on a missing data dir fails with a message', () => {
   assert.equal(r.ok, false);
   assert.ok(r.errors[0].length > 0);
 });
+test('app/version.js: listed for offline, content does not change the version, build stamps it', () => {
+  const a = buildPrecache(tree({ ...SHELL, 'app/version.js': 'x' }));
+  assert.ok(a.files.includes('app/version.js'));
+  assert.equal(a.version, buildPrecache(tree({ ...SHELL, 'app/version.js': 'completely different' })).version);
+  const pub = tree({ 'index.html': 'x' });
+  const r = build({ dataDir: new URL('./fixtures/data', import.meta.url).pathname, out: join(pub, 'data.json') });
+  assert.equal(readFileSync(join(pub, 'app/version.js'), 'utf8'), `export const VERSION = '${r.precache.version}';\n`);
+  assert.deepEqual(checkBuild(pub), []);
+  writeFileSync(join(pub, 'app/version.js'), "export const VERSION = 'old';\n");
+  assert.ok(checkBuild(pub).some((e) => e.includes('version.js')));
+});

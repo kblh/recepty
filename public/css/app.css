@@ -49,6 +49,9 @@ h1:focus { outline: none; }
 .card-recipe, .card-featured { display: flex; flex-direction: column; gap: 10px; color: var(--fg1); text-decoration: none; min-width: 0; }
 .card-recipe { padding: 18px 16px; }
 .card-featured { padding: 24px; gap: 8px; }
+.card-recipe { position: relative; }
+.card-fav { position: absolute; top: 14px; right: 14px; display: flex; color: var(--deco); }
+.card-fav svg { width: 18px; height: 18px; fill: currentColor; }
 .card-recipe h3 { font-size: 21px; line-height: 1.2; overflow-wrap: anywhere; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -168,6 +171,9 @@ a.tag { min-height: 44px; }
 .ing label a { display: inline-block; padding: 12px 4px; margin: -12px -4px; }
 
 .search__input::-webkit-search-cancel-button { appearance: none; display: none; }
+.search__kbd { position: absolute; right: 14px; top: 13px; padding: 2px 8px; border: 1px solid var(--border-strong); border-radius: 6px; font: 500 12px/1.6 var(--font-body); color: var(--fg2); pointer-events: none; }
+.search__kbd[hidden] { display: none; }
+@media (pointer: coarse) { .search__kbd { display: none; } }
 .search__clear { position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; background: none; color: var(--fg2); cursor: pointer; border-radius: 50%; }
 .search__clear[hidden] { display: none; }
 .search__clear:hover { color: var(--fg1); }

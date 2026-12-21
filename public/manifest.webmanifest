@@ -1,6 +1,6 @@
 {
-  "name": "Receptář",
-  "short_name": "Receptář",
+  "name": "Recepty",
+  "short_name": "Recepty",
   "description": "Osobní sbírka receptů, funguje offline",
   "lang": "cs",
   "start_url": "./",

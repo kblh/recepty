@@ -1,5 +1,5 @@
 import { startRouter } from './router.js';
-import { renderHome } from './views/home.js';
+import { renderHome, openSearch, applyPendingSearch } from './views/home.js';
 import { renderRecipe } from './views/recipe.js';
 import { renderIngredient } from './views/ingredient.js';
 import { renderType } from './views/type.js';
@@ -30,7 +30,11 @@ async function main() {
     window.scrollTo(0, 0);
     root.querySelector('h1')?.setAttribute('tabindex', '-1');
     root.querySelector('h1')?.focus({ preventScroll: true });
-    document.title = (root.querySelector('h1')?.textContent ?? 'Receptář') + ' – Receptář';
+    if (route.name === 'home') applyPendingSearch();
+    document.title = (root.querySelector('h1')?.textContent ?? 'Recepty') + ' – Recepty';
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
   });
   registerSw({ onUpdate: (apply) => apply() });
 }

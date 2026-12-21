@@ -15,7 +15,7 @@ export function themeToggle() {
   return btn;
 }
 
-export const logo = () => el('a', { class: 'logo', href: '#/', 'aria-label': 'Receptář – domů' }, logoMark(), el('span', {}, 'Receptář'));
+export const logo = () => el('a', { class: 'logo', href: '#/', 'aria-label': 'Recepty – domů' }, logoMark(), el('span', {}, 'Recepty'));
 export const backLink = (href, label = 'Zpět') => el('a', { class: 'icon-btn', href, 'aria-label': label }, iconBack());
 export const closeLink = (href, label = 'Zavřít') => el('a', { class: 'icon-btn', href, 'aria-label': label }, iconClose());
 

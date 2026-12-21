@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync, readdirSync, readFileSync, existsSync } from 
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { buildData } from './lib/build-data.js';
-import { buildPrecache } from './lib/precache.js';
+import { buildPrecache, renderVersion, VERSION_FILE } from './lib/precache.js';
 import { renderSw } from './lib/sw-template.js';
 
 const INGREDIENT_DIR = '~ suroviny';
@@ -22,7 +22,11 @@ export function build({ dataDir = 'recepty-data', out = 'public/data.json' } = {
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, JSON.stringify(data) + '\n');
   const publicDir = dirname(out);
+  // The version file is listed in the precache but not hashed, so write it before and after computing.
+  mkdirSync(join(publicDir, 'app'), { recursive: true });
+  writeFileSync(join(publicDir, VERSION_FILE), renderVersion('dev'));
   const precache = buildPrecache(publicDir);
+  writeFileSync(join(publicDir, VERSION_FILE), renderVersion(precache.version));
   writeFileSync(join(publicDir, 'precache.json'), JSON.stringify(precache, null, 2) + '\n');
   writeFileSync(join(publicDir, 'sw.js'), renderSw(precache));
   return { ok: true, errors: [], warnings, data, out, precache };
