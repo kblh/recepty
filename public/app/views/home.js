@@ -2,7 +2,7 @@ import { el } from '../ui/dom.js';
 import { renderHeader } from '../ui/header.js';
 import { renderFooter } from '../ui/footer.js';
 import { recipeGrid } from '../ui/card.js';
-import { iconSearch, sunburst, divider } from '../ui/icons.js';
+import { iconSearch, iconClose, sunburst, divider } from '../ui/icons.js';
 import { filterRecipes, recipeOfTheDay } from '../filters.js';
 import { countLabel } from '../plural.js';
 import { routeHref } from '../router.js';
@@ -46,8 +46,10 @@ export function renderHome(route, store) {
 
   let timer;
   const input = el('input', { id: 'hledat', type: 'search', class: 'search__input', placeholder: 'Třeba knedlíky…', value: state.query, autocomplete: 'off',
-    oninput: (e) => { clearTimeout(timer); timer = setTimeout(() => { state.query = e.target.value; update(); }, 100); } });
+    oninput: (e) => { clearBtn.hidden = !e.target.value; clearTimeout(timer); timer = setTimeout(() => { state.query = e.target.value; update(); }, 100); } });
   input.value = state.query;
+  const clearBtn = el('button', { type: 'button', class: 'search__clear', 'aria-label': 'Vymazat hledání', hidden: !state.query,
+    onclick: () => { clearTimeout(timer); input.value = ''; state.query = ''; clearBtn.hidden = true; update(); input.focus(); } }, iconClose());
   update();
 
   return el('div', { class: 'page' },
@@ -59,6 +61,6 @@ export function renderHome(route, store) {
       el('p', { class: 'eyebrow' }, 'Recept dne'), el('h2', {}, daily.name),
       daily.tags.length ? el('p', { class: 'featured__tags' }, daily.tags.map((t) => store.typeById.get(t)?.name).filter(Boolean).join(' · ')) : null) : null,
     el('div', { class: 'search' }, el('label', { for: 'hledat', class: 'eyebrow' }, 'Hledat recept'),
-      el('div', { class: 'search__field' }, el('span', { class: 'search__icon' }, iconSearch()), input)),
+      el('div', { class: 'search__field' }, el('span', { class: 'search__icon' }, iconSearch()), input, clearBtn)),
     filters, results, renderFooter());
 }
