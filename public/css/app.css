@@ -162,3 +162,7 @@ a:not([class]) { text-decoration-color: var(--deco); text-underline-offset: 3px;
 .cook-nav { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 16px; }
 .cook-btn { min-height: 52px; padding: 0 24px; font-size: 16px; }
 .cook-nav .btn-filled { padding: 0 28px; font-size: 17px; }
+
+/* Touch targets ≥ 44 px (links in running text get a larger hit area without moving the layout) */
+a.tag { min-height: 44px; }
+.ing label a { display: inline-block; padding: 12px 4px; margin: -12px -4px; }
