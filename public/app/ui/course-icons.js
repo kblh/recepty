@@ -21,11 +21,18 @@ const PATHS = {
   'příloha': '<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="12"/><circle cx="19" cy="22" r="2"/><circle cx="29" cy="20" r="2"/><circle cx="25" cy="30" r="2"/>',
 };
 
-// courseIcon(tags) -> ikona druhu jídla, jinak původní slunce.
-export function courseIcon(tags) {
+const draw = (key, size) => svg(`<svg class="orn orn-course" width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[key]}</svg>`);
+
+// courseIcon(tags, {size, fallback}) -> ikona druhu jídla, jinak fallback() (výchozí slunce na kartě).
+export function courseIcon(tags, { size = 36, fallback = cardSun } = {}) {
   const key = courseIconKey(tags);
-  if (!key) return cardSun();
-  return svg(`<svg class="orn orn-course" width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[key]}</svg>`);
+  return key ? draw(key, size) : fallback();
+}
+
+// tagIcon(tag) -> malá ikona do chipu pro daný tag druhu jídla, nebo null (kuchyně a neznámé tagy).
+export function tagIcon(tag, size = 18) {
+  const key = courseIconKey([tag]);
+  return key ? draw(key, size) : null;
 }
 
 export const COURSE_ICON_PATHS = PATHS;

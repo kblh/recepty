@@ -3,6 +3,8 @@ import { el } from '../ui/dom.js';
 import { renderHeader, backLink, favoriteButton } from '../ui/header.js';
 import { renderFooter } from '../ui/footer.js';
 import { sunburst } from '../ui/icons.js';
+import { courseIcon } from '../ui/course-icons.js';
+import { tagChip } from '../ui/card.js';
 import { renderBlocks } from '../markdown.js';
 import { safeUrl } from '../text.js';
 import { routeHref } from '../router.js';
@@ -40,9 +42,9 @@ export function renderRecipe(route, store) {
 
   return el('div', { class: 'page page--detail' },
     renderHeader({ left: backLink('#/', 'Zpět na seznam receptů'), center: el('p', { class: 'eyebrow' }, course ? course.name : 'Recept'), right: [favoriteButton(r.id)] }),
-    el('section', { class: 'hero hero--detail' }, sunburst(),
+    el('section', { class: 'hero hero--detail' }, courseIcon(r.tags, { size: 72, fallback: sunburst }),
       el('h1', {}, r.name),
-      types.length ? el('div', { class: 'tag-row tag-row--center' }, types.map((t) => el('a', { class: 'tag', href: routeHref({ name: 'type', id: t.id }) }, t.name))) : null),
+      types.length ? el('div', { class: 'tag-row tag-row--center' }, types.map((t) => tagChip(t, 'tag', 'a', { href: routeHref({ name: 'type', id: t.id }) }))) : null),
     (ingredients || steps) ? el('div', { class: 'detail-cols' }, ingredients, steps) : null,
     notes, sources,
     r.steps.length ? el('a', { class: 'btn-filled btn-cta', href: routeHref({ name: 'cooking', id: r.id }) }, 'Začít vařit krok za krokem') : null,

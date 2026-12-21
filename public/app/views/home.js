@@ -2,6 +2,7 @@ import { el } from '../ui/dom.js';
 import { renderHeader } from '../ui/header.js';
 import { renderFooter } from '../ui/footer.js';
 import { recipeGrid } from '../ui/card.js';
+import { tagIcon } from '../ui/course-icons.js';
 import { iconSearch, iconClose, iconHeart, iconList, iconClock, iconChevron, sunburst, divider } from '../ui/icons.js';
 import { filterRecipes, sortRecipes, recipeOfTheDay } from '../filters.js';
 import { countLabel } from '../plural.js';
@@ -50,7 +51,7 @@ function chipRow(label, allLabel, types, selected, onPick) {
   const chip = (text, id) => el('button', {
     type: 'button', class: `chip ${selected === id ? 'btn-filled' : 'btn-outline'}`,
     'aria-pressed': String(selected === id), onclick: () => onPick(id),
-  }, text);
+  }, id ? tagIcon(id) : null, text);
   return el('div', { class: 'chips', role: 'group', 'aria-label': label },
     chip(allLabel, null), ...types.map((t) => chip(t.name, t.id)));
 }
