@@ -1,5 +1,5 @@
 import { parseRecipe, parseIngredientNote } from './recipe-src.js';
-import { uniqueSlug, slugify } from './slug.js';
+import { uniqueSlug } from './slug.js';
 import { parseWikilinks } from './wikilinks.js';
 import { fold } from '../../public/app/text.js';
 
