@@ -1,3 +1,4 @@
+import { prefs } from '../prefs.js';
 import { el } from '../ui/dom.js';
 import { renderHeader, backLink, favoriteButton } from '../ui/header.js';
 import { renderFooter } from '../ui/footer.js';
@@ -20,6 +21,7 @@ function ingredientRow(ing, i) {
 export function renderRecipe(route, store) {
   const r = store.recipeById.get(route.id);
   if (!r) return renderNotFound();
+  prefs.addRecent(r.id);
   const types = r.tags.map((t) => store.typeById.get(t)).filter(Boolean);
   const course = types.find((t) => t.family === 'course');
   const url = safeUrl(r.url), video = safeUrl(r.video);

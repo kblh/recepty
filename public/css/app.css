@@ -171,3 +171,11 @@ a.tag { min-height: 44px; }
 .search__clear { position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; background: none; color: var(--fg2); cursor: pointer; border-radius: 50%; }
 .search__clear[hidden] { display: none; }
 .search__clear:hover { color: var(--fg1); }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border-strong); overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; min-height: 44px; padding: 0 18px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--fg2); font: 500 15px var(--font-body); cursor: pointer; }
+.tab:hover { color: var(--fg1); }
+.tab[aria-selected="true"] { color: var(--fg1); border-bottom-color: var(--deco); }
+.tab-panel, .tab-all { display: flex; flex-direction: column; gap: 24px; }
+.tab-panel:focus-visible { outline-offset: 4px; }

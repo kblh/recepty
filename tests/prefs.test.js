@@ -31,3 +31,15 @@ test('unavailable storage never throws', () => {
   assert.doesNotThrow(() => { p.setTheme('dark'); p.toggleFavorite('a'); p.setCookingStep('a', 1); });
   assert.equal(createPrefs(null).getCookingStep('a'), 0);
 });
+test('recent recipes: newest first, deduplicated, capped at 12', () => {
+  const s = memory(); const p = createPrefs(s);
+  assert.deepEqual(p.getRecent(), []);
+  p.addRecent('a'); p.addRecent('b'); p.addRecent('a');
+  assert.deepEqual(createPrefs(s).getRecent(), ['a', 'b']);
+  for (let i = 0; i < 20; i++) p.addRecent('r' + i);
+  assert.equal(p.getRecent().length, 12);
+  assert.equal(p.getRecent()[0], 'r19');
+  s.setItem('receptar.recent', '{oops');
+  assert.deepEqual(p.getRecent(), []);
+  assert.doesNotThrow(() => createPrefs(broken).addRecent('a'));
+});
