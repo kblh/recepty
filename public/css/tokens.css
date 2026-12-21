@@ -1,0 +1,39 @@
+/* Receptář – design tokeny (CSS custom properties).
+   Téma se přepíná atributem data-theme="light|dark" na kořeni aplikace. */
+
+:root, [data-theme="light"] {
+  --bg: #F5EBDC;
+  --card: #FBF6EE;
+  --fg1: #15232B;
+  --fg2: #4B5651;
+  --fg3: #8A8676;
+  --border: rgba(21, 35, 43, 0.10);
+  --border-strong: rgba(21, 35, 43, 0.22);
+  --deco: #B35345;
+  --sage: #707F67;
+  --brick: #B35345;
+  --cta-bg: #15232B;
+  --cta-fg: #F3E6D0;
+  --font-display: 'Poiret One', 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Montserrat', system-ui, sans-serif;
+  --radius-interactive: 1rem;
+  --radius-card: 1rem;
+  --radius-input: 2px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #15232B;
+  --card: #1C2E37;
+  --fg1: #F3E6D0;
+  --fg2: #CAB395;
+  --fg3: #8C8573;
+  --border: rgba(227, 193, 151, 0.14);
+  --border-strong: rgba(227, 193, 151, 0.30);
+  --deco: #E3C197;
+  --sage: #8E9C83;
+  --brick: #C9604F;
+  --cta-bg: #E3C197;
+  --cta-fg: #15232B;
+}
+

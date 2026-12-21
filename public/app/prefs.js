@@ -1,0 +1,26 @@
+// localStorage-backed preferences. Every access is guarded: private mode / blocked storage never throws.
+const K = { theme: 'receptar.theme', favorites: 'receptar.favorites', cooking: 'receptar.cooking.' };
+
+export function createPrefs(storage) {
+  const get = (k) => { try { return storage?.getItem(k) ?? null; } catch { return null; } };
+  const set = (k, v) => { try { storage?.setItem(k, v); } catch { /* ignore */ } };
+  const favorites = () => {
+    try { const v = JSON.parse(get(K.favorites) ?? '[]'); return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []; }
+    catch { return []; }
+  };
+  return {
+    getTheme() { const t = get(K.theme); return t === 'dark' || t === 'light' ? t : null; },
+    setTheme(t) { if (t === 'dark' || t === 'light') set(K.theme, t); },
+    getFavorites: favorites,
+    toggleFavorite(id) {
+      const f = favorites(); const i = f.indexOf(id);
+      if (i >= 0) f.splice(i, 1); else f.push(id);
+      set(K.favorites, JSON.stringify(f));
+      return i < 0;
+    },
+    getCookingStep(id) { const n = Number.parseInt(get(K.cooking + id) ?? '', 10); return Number.isInteger(n) && n >= 0 ? n : 0; },
+    setCookingStep(id, n) { set(K.cooking + id, String(n)); },
+  };
+}
+
+export const prefs = createPrefs((() => { try { return globalThis.localStorage; } catch { return null; } })());

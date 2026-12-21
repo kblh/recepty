@@ -1,0 +1,12 @@
+{
+  "name": "Receptář",
+  "short_name": "Receptář",
+  "description": "Osobní sbírka receptů, funguje offline",
+  "lang": "cs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5EBDC",
+  "theme_color": "#F5EBDC",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

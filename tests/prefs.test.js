@@ -1,0 +1,33 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createPrefs } from '../public/app/prefs.js';
+
+const memory = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) }; };
+const broken = { getItem() { throw new Error('denied'); }, setItem() { throw new Error('denied'); } };
+
+test('theme, favorites and cooking step persist', () => {
+  const s = memory(); const p = createPrefs(s);
+  assert.equal(p.getTheme(), null);
+  p.setTheme('dark'); assert.equal(createPrefs(s).getTheme(), 'dark');
+  p.setTheme('nonsense'); assert.equal(p.getTheme(), 'dark');
+  assert.deepEqual(p.getFavorites(), []);
+  assert.equal(p.toggleFavorite('a'), true);
+  assert.equal(p.toggleFavorite('b'), true);
+  assert.equal(p.toggleFavorite('a'), false);
+  assert.deepEqual(createPrefs(s).getFavorites(), ['b']);
+  assert.equal(p.getCookingStep('x'), 0);
+  p.setCookingStep('x', 3); assert.equal(createPrefs(s).getCookingStep('x'), 3);
+});
+test('corrupt stored values fall back to defaults', () => {
+  const s = memory(); s.setItem('receptar.favorites', '{oops'); s.setItem('receptar.cooking.x', 'abc');
+  const p = createPrefs(s);
+  assert.deepEqual(p.getFavorites(), []);
+  assert.equal(p.getCookingStep('x'), 0);
+});
+test('unavailable storage never throws', () => {
+  const p = createPrefs(broken);
+  assert.equal(p.getTheme(), null);
+  assert.deepEqual(p.getFavorites(), []);
+  assert.doesNotThrow(() => { p.setTheme('dark'); p.toggleFavorite('a'); p.setCookingStep('a', 1); });
+  assert.equal(createPrefs(null).getCookingStep('a'), 0);
+});
