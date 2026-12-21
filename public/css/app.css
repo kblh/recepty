@@ -146,3 +146,19 @@ h1:focus { outline: none; }
 .sources .btn-outline { padding: 0 20px; }
 a:not([class]) { text-decoration-color: var(--deco); text-underline-offset: 3px; }
 .page-title { font-size: 46px; }
+
+/* Cooking */
+.page--cooking { gap: 24px; }
+.page--cooking .app-header__center { flex: 1 1 auto; }
+.cook-title { font-size: 22px; line-height: 1.2; }
+.progress { display: flex; gap: 6px; }
+.progress__seg { flex: 1 1 0; height: 4px; border-radius: 999px; background: var(--border-strong); }
+.progress__seg.is-done { background: var(--deco); }
+.cook-step { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; padding-top: 8px; }
+.eyebrow--wide { letter-spacing: 0.2em; }
+.cook-text { font-size: 22px; line-height: 1.45; letter-spacing: -0.01em; max-width: 520px; overflow-wrap: anywhere; }
+.cook-text p + p { margin-top: 12px; }
+.cook-text ul { text-align: left; }
+.cook-nav { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 16px; }
+.cook-btn { min-height: 52px; padding: 0 24px; font-size: 16px; }
+.cook-nav .btn-filled { padding: 0 28px; font-size: 17px; }

@@ -4,13 +4,14 @@ import { renderRecipe } from './views/recipe.js';
 import { renderIngredient } from './views/ingredient.js';
 import { renderType } from './views/type.js';
 import { renderNotFound } from './views/notfound.js';
+import { renderCooking } from './views/cooking.js';
 import { loadStore } from './store.js';
 import { initTheme } from './theme.js';
 import { registerSw } from './sw-register.js';
 import { el } from './ui/dom.js';
 import { renderHeader } from './ui/header.js';
 
-const views = { home: renderHome, recipe: renderRecipe, ingredient: renderIngredient, type: renderType, notfound: renderNotFound };
+const views = { home: renderHome, recipe: renderRecipe, cooking: renderCooking, ingredient: renderIngredient, type: renderType, notfound: renderNotFound };
 
 const root = document.getElementById('app');
 
