@@ -50,7 +50,8 @@ h1:focus { outline: none; }
 .card-recipe { padding: 18px 16px; }
 .card-featured { padding: 24px; gap: 8px; }
 .card-recipe { position: relative; }
-.card-fav { position: absolute; top: 14px; right: 14px; display: flex; color: var(--deco); }
+.card-recipe > .orn { position: absolute; top: 14px; right: 14px; }
+.card-fav { position: absolute; top: 14px; right: 58px; display: flex; align-items: center; height: 36px; color: var(--deco); }
 .card-fav svg { width: 18px; height: 18px; fill: currentColor; }
 .card-recipe h3 { font-size: 21px; line-height: 1.2; overflow-wrap: anywhere; }
 
