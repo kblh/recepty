@@ -16,7 +16,7 @@ Na 1,5 kg vepřových žeber.
 - [[med]] — 3 lžíce
 - olej — 2 lžíce
 - [[sojová omáčka|sójová omáčka]] — 1 lžíce
-- [[paprika]], [[zázvor]], … — 2 lžičky (místo grilovacího koření)
+- [[paprika]], [[zázvor]], [[chilli]] — 2 lžičky (místo grilovacího koření)
 - pepř nebo pepřové koření — 2 lžičky
 - [[hořčice|kremžská hořčice]] — 1 lžička
 - [[worcesterová omáčka]] — 1 lžička
@@ -35,7 +35,7 @@ Na pečení je v pekáči poskládám vedle sebe a peču při teplotě cca 150 s
 
 Až jsou měkká a jdou od kosti, dám pryč alobal a dopeču cirka při 200 stupních 10 až 15 minut, případně ještě otočím.
 
-Přebytečný tuk sleju a zvlášť pak sleju hustší caperku.
+Přebytečný tuk sleju a zvlášť pak sleju hustší šťávu.
 
 ## Poznámky
 
