@@ -33,3 +33,7 @@ test('parseIngredientNote', () => {
   const n = parseIngredientNote('kuře.md', 'Text.\n');
   assert.deepEqual(n, { name: 'kuře', body: 'Text.' });
 });
+
+test('parseRecipe strips a doubled "# #" heading marker', () => {
+  assert.equal(parseRecipe('P.md', '---\ntags: []\n---\n# # Pasta con salsiccia\n\n## Postup\n\nA').name, 'Pasta con salsiccia');
+});

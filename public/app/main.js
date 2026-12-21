@@ -1,12 +1,16 @@
 import { startRouter } from './router.js';
+import { renderHome } from './views/home.js';
+import { renderRecipe } from './views/recipe.js';
+import { renderIngredient } from './views/ingredient.js';
+import { renderType } from './views/type.js';
+import { renderNotFound } from './views/notfound.js';
 import { loadStore } from './store.js';
 import { initTheme } from './theme.js';
 import { registerSw } from './sw-register.js';
 import { el } from './ui/dom.js';
 import { renderHeader } from './ui/header.js';
 
-const views = {};   // route.name -> (route, store) => HTMLElement   (filled by views/*.js, see below)
-export function registerView(name, fn) { views[name] = fn; }
+const views = { home: renderHome, recipe: renderRecipe, ingredient: renderIngredient, type: renderType, notfound: renderNotFound };
 
 const root = document.getElementById('app');
 

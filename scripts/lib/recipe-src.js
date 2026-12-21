@@ -35,7 +35,7 @@ const paragraphs = (lines) =>
 
 export function parseRecipe(fileName, text) {
   const { fm, body } = splitFrontmatter(text);
-  const h1 = /^#\s+(.+?)\s*$/m.exec(body);
+  const h1 = /^#\s+(?:#+\s*)?(.+?)\s*$/m.exec(body);
   const sec = sections(body);
   const ingredients = (sec['Ingredience'] ?? [])
     .map((l) => /^\s*-\s+(.*\S)\s*$/.exec(l))

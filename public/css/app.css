@@ -89,3 +89,60 @@ h1:focus { outline: none; }
 }
 .tag::before { content: ""; width: 6px; height: 6px; transform: rotate(45deg); background: var(--brick); }
 .tag--category::before { background: var(--sage); }
+
+/* Home */
+.hero { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.hero h1 { font-size: 46px; line-height: 1.1; max-width: 520px; }
+.card-featured h2 { font-size: 34px; line-height: 1.1; }
+.featured__tags, .card-meta { font-size: 14px; color: var(--fg2); }
+.card-meta { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.search { display: flex; flex-direction: column; gap: 8px; }
+.search__field { position: relative; }
+.search__icon { position: absolute; left: 18px; top: 14px; color: var(--fg2); display: flex; pointer-events: none; }
+.search__input { width: 100%; height: 48px; padding: 0 20px 0 50px; border-radius: var(--radius-input); border: 1px solid var(--border-strong); background: var(--card); color: var(--fg1); font: 400 16px var(--font-body); }
+.filters { display: flex; flex-direction: column; gap: 10px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 20px 4px; margin: 0 -20px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; height: 44px; padding: 0 18px; }
+.chip.btn-outline { background: var(--bg); }
+.results { display: flex; flex-direction: column; gap: 16px; }
+.results__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border-strong); padding-bottom: 10px; }
+.results__head h2 { font-size: 28px; }
+.results__count { font-size: 14px; color: var(--fg2); white-space: nowrap; }
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(150px, calc((100% - 48px) / 4)), 1fr)); gap: 16px; }
+.empty { grid-column: 1 / -1; color: var(--fg2); }
+.app-footer { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 8px; margin-top: auto; }
+.app-footer p { font-size: 13px; color: var(--fg2); }
+.app-footer__bar { display: block; width: 100%; height: 6px; background: var(--brick); margin-top: 8px; }
+@media (max-width: 480px) { .hero h1 { font-size: 40px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Detail */
+.hero--detail h1 { font-size: 56px; line-height: 1.05; max-width: 800px; overflow-wrap: anywhere; }
+.hero--left { align-items: flex-start; text-align: left; }
+.hero--left h1 { font-size: 46px; line-height: 1.1; }
+.tag-row--center { justify-content: center; }
+.detail-cols { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+.ingredients { flex: 1 1 300px; }
+.steps { flex: 2 1 420px; }
+.panel { background: var(--card); border: 1px solid var(--border-strong); border-radius: 1rem; padding: 24px 20px; }
+.panel h2, .steps h2, .notes h2 { font-size: 28px; margin-bottom: 8px; }
+.ing-list, .step-list { list-style: none; margin: 0; padding: 0; }
+.ing { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--border); }
+.ing input { width: 20px; height: 20px; flex: none; accent-color: var(--deco); margin: 0; }
+.ing input + label { flex: 1; display: flex; flex-wrap: wrap; column-gap: 8px; align-items: baseline; padding: 10px 0; cursor: pointer; min-height: 44px; align-content: center; }
+.ing__name { font-weight: 600; }
+.ing__text { color: var(--fg2); }
+.ing input:checked + label { text-decoration: line-through; color: var(--fg3); }
+.ing input:checked + label .ing__text { color: var(--fg3); }
+.step-list { counter-reset: step; display: flex; flex-direction: column; gap: 18px; margin-top: 12px; }
+.step-list > li { counter-increment: step; display: flex; gap: 16px; align-items: flex-start; }
+.step-list > li::before { content: counter(step); flex: none; width: 36px; height: 52px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--deco); border-radius: 999px; font: 400 21px var(--font-display); }
+.step-text { padding-top: 12px; min-width: 0; overflow-wrap: anywhere; }
+.step-text p + p, .prose p + p, .prose ul + p, .prose p + ul { margin-top: 8px; }
+.prose ul, .step-text ul { margin: 8px 0 0; padding-left: 20px; }
+.notes h2 { margin-bottom: 8px; }
+.sources { display: flex; flex-wrap: wrap; gap: 12px; }
+.sources .btn-outline { padding: 0 20px; }
+a:not([class]) { text-decoration-color: var(--deco); text-underline-offset: 3px; }
+.page-title { font-size: 46px; }
