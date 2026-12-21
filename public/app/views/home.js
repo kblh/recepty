@@ -81,10 +81,11 @@ export function renderHome(route, store) {
       }, el('span', {}, sel ? store.typeById.get(sel).name : g.all), iconChevron());
     };
     const g = groups.find((x) => x.key === open);
-    filters.replaceChildren(
+    filters.replaceChildren(...[
       el('div', { class: 'filter-row' }, ...groups.map(btn)),
       g ? el('div', { class: 'filter-panel', id: `filter-${g.key}` },
-        chipRow(g.label, g.all, g.types, state[g.key], (id) => { state[g.key] = id; open = null; renderFilters(g.key); update(); })) : null);
+        chipRow(g.label, g.all, g.types, state[g.key], (id) => { state[g.key] = id; open = null; renderFilters(g.key); update(); })) : null,
+    ].filter(Boolean));
     if (focusKey) filters.querySelector(`[data-group="${focusKey}"]`)?.focus();
   }
   filters.addEventListener('keydown', (e) => {
@@ -105,10 +106,11 @@ export function renderHome(route, store) {
         if (state.sort === 'random') state.seed = Date.now();
         renderPanel();
       } }, ...SORTS.map(([v, text]) => el('option', { value: v, selected: v === state.sort }, text)))) : null;
-    panel.replaceChildren(
+    panel.replaceChildren(...[
       el('div', { class: 'results__head' }, el('h2', {}, label), el('span', { class: 'results__count', role: 'status' }, countLabel(list.length))),
       sort,
-      recipeGrid(list, store.typeById, src.length ? 'Nic jsme nenašli. Zkuste jiné slovo nebo filtr.' : EMPTY[state.tab]));
+      recipeGrid(list, store.typeById, src.length ? 'Nic jsme nenašli. Zkuste jiné slovo nebo filtr.' : EMPTY[state.tab]),
+    ].filter(Boolean));
     if (keepSort) document.getElementById('sort')?.focus();
   }
   const update = renderPanel;
