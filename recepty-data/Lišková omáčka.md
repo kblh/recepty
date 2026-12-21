@@ -3,6 +3,7 @@ category:
 tags: [omáčka, česká-kuchyně]
 video:
 url: https://kuchynelidlu.cz/kulinarska-akademie-lidlu/liskova-omacka
+pridano: 2026-12-21
 ---
 
 # Lišková omáčka

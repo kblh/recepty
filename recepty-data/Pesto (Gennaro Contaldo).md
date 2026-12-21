@@ -3,6 +3,7 @@ category:
 tags: [italská-kuchyně, omáčka]
 video: https://www.youtube.com/watch?v=QDMmxlqtYHs
 url:
+pridano: 2026-12-21
 ---
 
 # Pesto (Gennaro Contaldo)

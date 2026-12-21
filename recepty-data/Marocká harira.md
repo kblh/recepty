@@ -3,6 +3,7 @@ category:
 tags: [polévka, marocká-kuchyně]
 video:
 url:
+pridano: 2026-12-21
 ---
 
 # Marocká harira

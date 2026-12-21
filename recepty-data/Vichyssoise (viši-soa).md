@@ -3,6 +3,7 @@ category:
 tags: [polévka, francouzská-kuchyně]
 video:
 url:
+pridano: 2026-12-21
 ---
 
 # Vichyssoise (viši-soa)

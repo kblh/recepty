@@ -3,6 +3,7 @@ category:
 tags: [dezert, pečivo, česká-kuchyně]
 video:
 url:
+pridano: 2026-12-21
 ---
 
 # Rybízový koláč se sněhem

@@ -3,6 +3,7 @@ category:
 tags: [hlavní-jídlo, příloha, makedonská-kuchyně]
 video:
 url:
+pridano: 2026-12-21
 ---
 
 # Tavče gravče – Zapečené fazole (Makedonie)

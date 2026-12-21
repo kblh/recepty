@@ -3,6 +3,7 @@ category:
 tags: [dezert, pečivo, česká-kuchyně]
 video:
 url: http://www.prudcejedle.cz/rychly-hruskovy-kolac-s-tvarohem/
+pridano: 2026-12-21
 ---
 
 # Rychlý hruškový koláč s tvarohem

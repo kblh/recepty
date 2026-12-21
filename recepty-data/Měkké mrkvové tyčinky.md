@@ -3,6 +3,7 @@ category:
 tags: [snack, pečivo]
 video:
 url: https://mamavkuchyni.cz/mekke-mrkvove-tycinky-od-1-roku-2/
+pridano: 2026-12-21
 ---
 
 # Měkké mrkvové tyčinky

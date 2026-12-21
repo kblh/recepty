@@ -3,6 +3,7 @@ category:
 tags: [polévka, hlavní-jídlo]
 video:
 url:
+pridano: 2026-12-21
 ---
 
 # CHOWDER

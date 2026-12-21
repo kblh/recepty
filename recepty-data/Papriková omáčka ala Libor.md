@@ -3,6 +3,7 @@ category:
 tags: [omáčka, česká-kuchyně]
 video:
 url:
+pridano: 2026-12-21
 ---
 
 # Papriková omáčka ala Libor

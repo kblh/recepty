@@ -3,6 +3,7 @@ category:
 tags: [hlavní-jídlo, česká-kuchyně]
 video:
 url: https://www.houbickavkuchyni.cz/ryzce-na-smetane-recept/
+pridano: 2026-12-21
 ---
 
 # Ryzce na smetaně

@@ -3,6 +3,7 @@ category:
 tags: [česká-kuchyně, pomazánka, předkrm]
 video:
 url: https://fresh.iprima.cz/varime-s-ostravskym-gastrosefem-legendarni-pivni-pomazanka-s-romadurem-457895
+pridano: 2026-12-21
 ---
 
 # Pivní pomazánka s romadurem

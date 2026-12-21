@@ -3,6 +3,7 @@ category:
 tags: [italská-kuchyně, těstoviny, hlavní-jídlo]
 video:
 url:
+pridano: 2026-12-21
 ---
 
 # Real Spaghetti Carbonara – Antonio Carluccio

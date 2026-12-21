@@ -3,6 +3,7 @@ category:
 tags: [polévka, česká-kuchyně]
 video:
 url: http://www.cuketka.cz/?p=214
+pridano: 2026-12-21
 ---
 
 # Dýňová polévka

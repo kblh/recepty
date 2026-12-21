@@ -3,6 +3,7 @@ category:
 tags: [pomazánka, příloha, blízkovýchodní-kuchyně]
 video:
 url:
+pridano: 2026-12-21
 ---
 
 # Tapenada z mrkve (Carrot tapenade)

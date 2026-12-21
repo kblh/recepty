@@ -3,6 +3,7 @@ category:
 tags: [česká-kuchyně, hlavní-jídlo, příloha]
 video:
 url:
+pridano: 2026-12-21
 ---
 
 # Pravák na víně a smetaně

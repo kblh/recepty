@@ -3,6 +3,7 @@ category:
 tags: [polévka, ukrajinská-kuchyně]
 video:
 url:
+pridano: 2026-12-21
 ---
 
 # Boršč podle Honzy S.

@@ -3,6 +3,7 @@ category:
 tags: [polévka, předkrm]
 video: https://www.youtube.com/watch?v=tfvMDzr2Q4g
 url:
+pridano: 2026-12-21
 ---
 
 # Asparagus Soup - Chřestový krém

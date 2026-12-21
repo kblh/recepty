@@ -5,6 +5,7 @@ tags:
   - hlavní-jídlo
 video:
 url: https://www.tasteofasia.cz/a/recept-na-ryzi-indian-biryani
+pridano: 2026-12-21
 ---
 
 # Indian Biryani

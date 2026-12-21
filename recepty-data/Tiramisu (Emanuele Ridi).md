@@ -3,6 +3,7 @@ category:
 tags: [dezert, italská-kuchyně]
 video:
 url: http://www.sitalemvkuchyni.cz/recept/Tiramisu
+pridano: 2026-12-21
 ---
 
 # Tiramisu (Emanuele Ridi)

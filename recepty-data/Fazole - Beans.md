@@ -3,6 +3,7 @@ category:
 tags: [příloha, referenční]
 video:
 url:
+pridano: 2026-12-21
 ---
 
 # Fazole - Beans

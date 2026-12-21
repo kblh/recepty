@@ -3,6 +3,7 @@ category:
 tags: [pomazánka, blízkovýchodní-kuchyně]
 video:
 url:
+pridano: 2026-12-21
 ---
 
 # Lilková pomazánka

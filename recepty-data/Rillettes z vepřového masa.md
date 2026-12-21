@@ -3,6 +3,7 @@ category:
 tags: [francouzská-kuchyně, pomazánka, předkrm]
 video:
 url: https://www.kucharkaprodceru.cz/veprove-rillettes/
+pridano: 2026-12-21
 ---
 
 # Rillettes z vepřového masa

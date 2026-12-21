@@ -3,6 +3,7 @@ category:
 tags: [polévka, francouzská-kuchyně]
 video: https://www.youtube.com/watch?v=QS0I7mLQIgc
 url:
+pridano: 2026-12-21
 ---
 
 # Tomato Bisque - tomatová polévka

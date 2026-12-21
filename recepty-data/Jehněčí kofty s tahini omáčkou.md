@@ -3,6 +3,7 @@ category:
 tags: [blízkovýchodní-kuchyně, hlavní-jídlo]
 video:
 url: http://hobby.idnes.cz/jehneci-kofty-v-tortille-0xz-/hobby-domov.aspx?c=A130816_075229_hobby-domov_mce
+pridano: 2026-12-21
 ---
 
 # Jehněčí kofty s tahini omáčkou

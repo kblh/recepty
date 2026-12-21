@@ -3,6 +3,7 @@ category:
 tags: [hlavní-jídlo, předkrm, asijská-kuchyně]
 video:
 url:
+pridano: 2026-12-21
 ---
 
 # Tygří krevety s česnekovou omáčkou

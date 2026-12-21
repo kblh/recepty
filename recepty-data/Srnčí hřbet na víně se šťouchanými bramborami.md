@@ -5,6 +5,7 @@ tags:
   - hlavní-jídlo
 video:
 url: https://fresh.iprima.cz/prostreno/srnci-hrbet-na-vine-se-stouchanymi-bramborami
+pridano: 2026-12-21
 ---
 
 # Srnčí hřbet na víně se šťouchanými bramborami

@@ -3,6 +3,7 @@ category:
 tags: [nápoj, česká-kuchyně]
 video:
 url: https://fresh.iprima.cz/kouzlo-leta-ve-sklenicce-pripravte-svatojanskou-orechovku-jako-za-starych-casu-477970
+pridano: 2026-12-21
 ---
 
 # Svatojánská ořechovka

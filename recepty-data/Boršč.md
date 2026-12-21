@@ -3,6 +3,7 @@ category:
 tags: [polévka, ukrajinská-kuchyně]
 video:
 url: https://fresh.iprima.cz/recepty/nejlepsi-borsc
+pridano: 2026-12-21
 ---
 
 # Boršč

@@ -3,6 +3,7 @@ category:
 tags: [zavařenina, česká-kuchyně]
 video:
 url: https://www.apetitonline.cz/recept/rebarborovy-dzem-se-zazvorem-chilli
+pridano: 2026-12-21
 ---
 
 # Rebarborový džem se zázvorem a chilli

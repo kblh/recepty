@@ -3,6 +3,7 @@ category:
 tags: [česká-kuchyně, hlavní-jídlo]
 video:
 url: https://www.cuketka.cz/2163/
+pridano: 2026-12-21
 ---
 
 # Pomalu pečená krůta

@@ -3,6 +3,7 @@ category:
 tags: [snack, česká-kuchyně]
 video:
 url: http://www.apetitonline.cz/recepty/4107-utopenci.html
+pridano: 2026-12-21
 ---
 
 # Utopenci

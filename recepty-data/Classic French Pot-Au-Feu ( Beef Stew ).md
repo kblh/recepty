@@ -3,6 +3,7 @@ category:
 tags: [francouzská-kuchyně, hlavní-jídlo, polévka]
 video: https://www.youtube.com/watch?v=9wVLHtpZXDA
 url:
+pridano: 2026-12-21
 ---
 
 # Classic French Pot-Au-Feu ( Beef Stew )

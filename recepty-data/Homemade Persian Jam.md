@@ -3,6 +3,7 @@ category:
 tags: [perská-kuchyně, zavařenina]
 video: https://www.youtube.com/watch?v=h2O3il0wN8g
 url:
+pridano: 2026-12-21
 ---
 
 # Homemade Persian Jam

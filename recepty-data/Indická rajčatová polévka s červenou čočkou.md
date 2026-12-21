@@ -3,6 +3,7 @@ category: polévka
 tags: [polévka, indická-kuchyně]
 video:
 url: https://fresh.iprima.cz/recepty/indicka-rajcatova-polevka-s-cervenou-cockou
+pridano: 2026-12-21
 ---
 
 # Indická rajčatová polévka s červenou čočkou

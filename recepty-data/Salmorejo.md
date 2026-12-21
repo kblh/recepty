@@ -3,6 +3,7 @@ category:
 tags: [předkrm, polévka, španělská-kuchyně]
 video:
 url:
+pridano: 2026-12-21
 ---
 
 # Salmorejo

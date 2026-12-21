@@ -3,6 +3,7 @@ category:
 tags: [česká-kuchyně, snack, předkrm]
 video:
 url: http://www.apetitonline.cz/recepty/4112-nakladany-hermelin.html
+pridano: 2026-12-21
 ---
 
 # Nakládaný hermelín

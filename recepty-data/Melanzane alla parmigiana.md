@@ -3,6 +3,7 @@ category:
 tags: [italská-kuchyně, hlavní-jídlo]
 video: https://fresh.iprima.cz/porady/s-italem-v-kuchyni/melanzane-alla-parmigiana-lilek-a-la-parmigiana
 url: https://fresh.iprima.cz/recepty/melanzane-alla-parmigiana
+pridano: 2026-12-21
 ---
 
 # Melanzane alla parmigiana

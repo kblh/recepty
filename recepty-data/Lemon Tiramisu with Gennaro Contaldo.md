@@ -3,6 +3,7 @@ category:
 tags: [dezert, italská-kuchyně]
 video: https://www.youtube.com/watch?v=UdlJxXm9JxE
 url: http://www.jamieoliver.com/recipes/member-recipes/6:%20LEMON%20TIRAMISU%20WITH%20GENNARO%20CONTALDO/6964
+pridano: 2026-12-21
 ---
 
 # Lemon Tiramisu with Gennaro Contaldo

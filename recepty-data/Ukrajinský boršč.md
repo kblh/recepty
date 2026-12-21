@@ -3,6 +3,7 @@ category:
 tags: [polévka, ukrajinská-kuchyně]
 video:
 url: http://www.apetitonline.cz/recepty/935-ukrajinsky-borsc.html
+pridano: 2026-12-21
 ---
 
 # Ukrajinský boršč

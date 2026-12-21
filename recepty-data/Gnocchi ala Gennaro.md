@@ -3,6 +3,7 @@ category:
 tags: [italská-kuchyně, těstoviny]
 video: https://www.youtube.com/watch?v=GqxE5hBe7LA
 url:
+pridano: 2026-12-21
 ---
 
 # Gnocchi ala Gennaro

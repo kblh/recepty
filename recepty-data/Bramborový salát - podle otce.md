@@ -3,6 +3,7 @@ category:
 tags: [česká-kuchyně, salát, příloha]
 video:
 url:
+pridano: 2026-12-21
 ---
 
 # Bramborový salát - podle otce

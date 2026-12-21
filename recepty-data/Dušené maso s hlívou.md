@@ -3,6 +3,7 @@ category:
 tags: [hlavní-jídlo, česká-kuchyně]
 video:
 url: https://kuchynelidlu.cz/product/dusene-veprove-s-hlivou
+pridano: 2026-12-21
 ---
 
 # Dušené maso s hlívou

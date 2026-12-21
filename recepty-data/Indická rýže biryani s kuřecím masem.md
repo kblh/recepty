@@ -5,6 +5,7 @@ tags:
   - hlavní-jídlo
 video:
 url: https://fresh.iprima.cz/indicka-ryze-biryani-s-kurecim-masem-192882
+pridano: 2026-12-21
 ---
 
 # Indická rýže biryani s kuřecím masem

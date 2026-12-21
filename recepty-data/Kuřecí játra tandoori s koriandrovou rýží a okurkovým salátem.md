@@ -3,6 +3,7 @@ category:
 tags: [hlavní-jídlo, indická-kuchyně, salát]
 video:
 url: http://m.fresh.iprima.cz/recepty/kureci-jatra-tandoori-s-koriandrovou-ryzi-okurkovym-salatem
+pridano: 2026-12-21
 ---
 
 # Kuřecí játra tandoori s koriandrovou rýží a okurkovým salátem

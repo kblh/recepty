@@ -3,6 +3,7 @@ category:
 tags: [zavařenina, česká-kuchyně]
 video:
 url: https://www.apetitonline.cz/recept/jednoducha-tresnova-marmelada#recept
+pridano: 2026-12-21
 ---
 
 # Třešňová marmeláda

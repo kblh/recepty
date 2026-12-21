@@ -3,6 +3,7 @@ category:
 tags: [hlavní-jídlo, marocká-kuchyně]
 video: https://www.youtube.com/watch?v=TpsUQ7SbTXs
 url: https://www.youtube.com/watch?v=r3cMn7Bd8-0
+pridano: 2026-12-21
 ---
 
 # TAGINE - TAJNÉ!

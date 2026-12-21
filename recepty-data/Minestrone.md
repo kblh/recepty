@@ -3,6 +3,7 @@ category:
 tags: [italská-kuchyně, polévka]
 video:
 url:
+pridano: 2026-12-21
 ---
 
 # Minestrone

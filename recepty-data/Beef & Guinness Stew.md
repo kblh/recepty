@@ -3,6 +3,7 @@ category:
 tags: [hlavní-jídlo, americká-kuchyně]
 video:
 url:
+pridano: 2026-12-21
 ---
 
 # Beef & Guinness Stew

@@ -3,6 +3,7 @@ category:
 tags: [česká-kuchyně, příloha]
 video:
 url: https://www.toprecepty.cz/recept/2094-cuketovy-bramborak/
+pridano: 2026-12-21
 ---
 
 # Cuketový bramborák

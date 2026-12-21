@@ -3,6 +3,7 @@ category:
 tags: [indická-kuchyně, hlavní-jídlo]
 video:
 url:
+pridano: 2026-12-21
 ---
 
 # Ananasové curry

@@ -3,6 +3,7 @@ category:
 tags: [polévka, ukrajinská-kuchyně]
 video: https://www.youtube.com/watch?v=Sm1X5s7UmIc
 url:
+pridano: 2026-12-21
 ---
 
 # Boršč s kyslou smotanou - Roman Paulus

@@ -3,6 +3,7 @@ category:
 tags: [italská-kuchyně, hlavní-jídlo]
 video:
 url: https://www.apetitonline.cz/recepty/1442-drubezi-jatra-po-benatsku.html
+pridano: 2026-12-21
 ---
 
 # Drůbeží játra po benátsku

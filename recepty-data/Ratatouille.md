@@ -3,6 +3,7 @@ category:
 tags: [francouzská-kuchyně, hlavní-jídlo, příloha]
 video:
 url: http://www.sitalemvkuchyni.cz/recept/Ratatouille
+pridano: 2026-12-21
 ---
 
 # Ratatouille

@@ -3,6 +3,7 @@ category:
 tags: [česká-kuchyně, pomazánka, předkrm]
 video:
 url:
+pridano: 2026-12-21
 ---
 
 # Paštika z kuřecích jater

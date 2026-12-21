@@ -3,6 +3,7 @@ category:
 tags: [hlavní-jídlo, marocká-kuchyně]
 video: http://www.youtube.com/watch?v=Jc7Yrxk-6dQ
 url:
+pridano: 2026-12-21
 ---
 
 # Tagine of Chicken with Fennel

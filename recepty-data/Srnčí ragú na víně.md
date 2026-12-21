@@ -7,6 +7,7 @@ tags:
   - dušené
 video:
 url: https://www.apetitonline.cz/recept/srnci-ragu-na-vine
+pridano: 2026-12-21
 ---
 
 # Srnčí ragú na víně

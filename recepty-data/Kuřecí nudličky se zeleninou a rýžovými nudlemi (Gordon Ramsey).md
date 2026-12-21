@@ -3,6 +3,7 @@ category:
 tags: [hlavní-jídlo, asijská-kuchyně, těstoviny]
 video: http://www.youtube.com/watch?v=mCknnSo6djI
 url: http://www.channel4.com/4food/recipes/chefs/gordon-ramsay/chicken-stir-fry-with-rice-noodles-recipe
+pridano: 2026-12-21
 ---
 
 # Kuřecí nudličky se zeleninou a rýžovými nudlemi (Gordon Ramsey)

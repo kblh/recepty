@@ -3,6 +3,7 @@ category:
 tags: [zavařenina, česká-kuchyně]
 video:
 url: https://www.jaktak.cz/jak-si-udelat-domaci-tresnovy-kompot-recept.html
+pridano: 2026-12-21
 ---
 
 # Třešňový kompot

@@ -3,6 +3,7 @@ category:
 tags: [blízkovýchodní-kuchyně, pomazánka]
 video: https://www.youtube.com/watch?v=EIdV5RorEZA
 url:
+pridano: 2026-12-21
 ---
 
 # Hummus (Alia)

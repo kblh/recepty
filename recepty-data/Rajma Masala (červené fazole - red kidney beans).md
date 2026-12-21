@@ -3,6 +3,7 @@ category:
 tags: [indická-kuchyně, hlavní-jídlo]
 video: https://www.youtube.com/watch?v=jbVgblA85ro
 url:
+pridano: 2026-12-21
 ---
 
 # Rajma Masala (červené fazole - red kidney beans)

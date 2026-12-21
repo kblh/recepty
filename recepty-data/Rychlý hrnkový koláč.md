@@ -3,6 +3,7 @@ category:
 tags: [dezert, pečivo, česká-kuchyně]
 video:
 url: https://www.toprecepty.cz/recept/66172-rychly-hrnkovy-ovocny-kolac-s-drobenkou/
+pridano: 2026-12-21
 ---
 
 # Rychlý hrnkový koláč

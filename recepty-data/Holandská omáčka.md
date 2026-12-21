@@ -3,6 +3,7 @@ category:
 tags: [francouzská-kuchyně, omáčka]
 video:
 url: https://fresh.iprima.cz/magazin/jak-na-to-tipy-a-triky-v-kuchyni/holandska-omacka-bleskovy-recept-z-mixeru-a-trocha-historie-navic
+pridano: 2026-12-21
 ---
 
 # Holandská omáčka
