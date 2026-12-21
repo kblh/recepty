@@ -76,7 +76,9 @@ export function renderHome(route, store) {
       return el('button', {
         type: 'button', class: `chip filter-btn ${sel ? 'btn-filled' : 'btn-outline'}`, 'aria-haspopup': 'dialog', 'data-group': g.key,
         onclick: () => openSheet(g),
-      }, el('span', { class: 'filter-btn__text' }, sel ? store.typeById.get(sel).name : g.all), iconChevron());
+      }, el('span', { class: 'filter-btn__text' },
+        el('span', { class: 'filter-btn__label' }, g.label),
+        el('span', { class: 'filter-btn__value' }, sel ? store.typeById.get(sel).name : 'Vše')), iconChevron());
     })));
     if (focusKey) filters.querySelector(`[data-group="${focusKey}"]`)?.focus();
   }
