@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+.superpowers/
+.claude/worktrees/
+public/sw.js
+public/precache.json
+public/data.json
+recepty-data/.obsidian/
