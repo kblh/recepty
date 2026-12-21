@@ -37,3 +37,23 @@ test('parseIngredientNote', () => {
 test('parseRecipe strips a doubled "# #" heading marker', () => {
   assert.equal(parseRecipe('P.md', '---\ntags: []\n---\n# # Pasta con salsiccia\n\n## Postup\n\nA').name, 'Pasta con salsiccia');
 });
+
+const mk = (fm, post) => `---\n${fm}\n---\n# R\n\n## Postup\n\n${post}\n`;
+
+test('Final: block-list tags and quoted tags are parsed', () => {
+  const r = parseRecipe('R.md', mk('category:\ntags:\n  - indická-kuchyně\n  - hlavní-jídlo\nvideo:', 'A'));
+  assert.deepEqual(r.tags, ['indická-kuchyně', 'hlavní-jídlo']);
+  assert.equal(r.video, null);
+  assert.deepEqual(parseRecipe('R.md', mk('tags: ["polévka", \'česká-kuchyně\']', 'A')).tags, ['polévka', 'česká-kuchyně']);
+});
+test('Final: consecutive numbered lines become separate steps without the numbers', () => {
+  const r = parseRecipe('R.md', mk('tags: []', '1. Nakrájet.\n2. Osmažit.\n3. Podávat.'));
+  assert.deepEqual(r.steps, ['Nakrájet.', 'Osmažit.', 'Podávat.']);
+});
+test('Final: numbered paragraphs separated by blank lines lose their duplicate numbering', () => {
+  const r = parseRecipe('R.md', mk('tags: []', '1. Prvni.\n\n2. Druhy.'));
+  assert.deepEqual(r.steps, ['Prvni.', 'Druhy.']);
+});
+test('Final: a plain multi-line paragraph stays one step', () => {
+  assert.deepEqual(parseRecipe('R.md', mk('tags: []', 'Řádek jedna\nřádek dvě')).steps, ['Řádek jedna\nřádek dvě']);
+});

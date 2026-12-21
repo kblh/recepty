@@ -3,7 +3,7 @@ import { append } from './ui/dom.js';
 
 // Pure part: Block[] (text + resolved links, see scripts/lib/build-data.js) -> tree of
 //   {t:'p', c:[inline]} | {t:'ul', items:[[inline]]}
-//   inline = {t:'text',v} | {t:'strong'|'em', c:[inline]} | {t:'a', href, c:[inline], external}
+//   inline = {t:'text',v} | {t:'br'} | {t:'strong'|'em', c:[inline]} | {t:'a', href, c:[inline], external}
 // Only these node types exist, so nothing from the data can become markup.
 const linkHref = (b) => (b.kind === 'recipe' ? `#/recept/${encodeURIComponent(b.id)}` : `#/surovina/${encodeURIComponent(b.id)}`);
 
@@ -44,13 +44,14 @@ export function toTree(blocks) {
       const item = [{ ...first, v: first.v.replace(/^[-*]\s+/, '') }, ...line.slice(1)].filter((n) => n.t !== 'text' || n.v);
       if (!list) { list = { t: 'ul', items: [] }; tree.push(list); para = null; }
       list.items.push(item);
-    } else if (para) { para.c.push({ t: 'text', v: ' ' }, ...line); }
+    } else if (para) { para.c.push({ t: 'br' }, ...line); }
     else { para = { t: 'p', c: [...line] }; tree.push(para); list = null; }
   }
   return tree;
 }
 
 function inlineDom(n) {
+  if (n.t === 'br') return document.createElement('br');
   if (n.t === 'text') return document.createTextNode(n.v);
   const tag = n.t === 'a' ? 'a' : n.t;
   const e = document.createElement(tag);

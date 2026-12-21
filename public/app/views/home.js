@@ -15,7 +15,7 @@ const byCount = (a, b) => b.recipes.length - a.recipes.length || a.name.localeCo
 function chipRow(label, allLabel, types, selected, onPick) {
   const chip = (text, id) => el('button', {
     type: 'button', class: `chip ${selected === id ? 'btn-filled' : 'btn-outline'}`,
-    'aria-pressed': String(selected === id), onclick: () => onPick(id),
+    'aria-pressed': String(selected === id), 'data-group': label, 'data-id': id ?? '', onclick: () => onPick(id),
   }, text);
   return el('div', { class: 'chips', role: 'group', 'aria-label': label },
     chip(allLabel, null), ...types.map((t) => chip(t.name, t.id)));
@@ -27,16 +27,20 @@ export function renderHome(route, store) {
   const daily = recipeOfTheDay(store.recipes, new Date());
 
   const filters = el('div', { class: 'filters' });
-  const results = el('section', { class: 'results', 'aria-live': 'polite' });
+  const results = el('section', { class: 'results' });
 
   function update() {
+    // Rebuilding the chips drops the focused one; put focus back on the same chip afterwards.
+    const f = document.activeElement;
+    const keep = f && filters.contains(f) ? { group: f.dataset.group, id: f.dataset.id } : null;
     filters.replaceChildren(
       chipRow('Typ jídla', 'Vše', courses, state.course, (id) => { state.course = id; update(); }),
       chipRow('Kuchyně', 'Všechny kuchyně', cuisines, state.cuisine, (id) => { state.cuisine = id; update(); }));
+    if (keep) [...filters.querySelectorAll('button')].find((b) => b.dataset.group === keep.group && b.dataset.id === keep.id)?.focus();
     const list = filterRecipes(store.recipes, state);
     const heading = state.course ? store.typeById.get(state.course).name : 'Všechny recepty';
     results.replaceChildren(
-      el('div', { class: 'results__head' }, el('h2', {}, heading), el('span', { class: 'results__count' }, countLabel(list.length))),
+      el('div', { class: 'results__head' }, el('h2', {}, heading), el('span', { class: 'results__count', role: 'status' }, countLabel(list.length))),
       recipeGrid(list, store.typeById, 'Nic jsme nenašli. Zkuste jiné slovo nebo kategorii.'));
   }
 

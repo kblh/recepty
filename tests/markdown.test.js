@@ -32,3 +32,9 @@ test('empty input gives empty tree; ingredient and recipe link hrefs', () => {
   const a = toTree([{ type: 'link', kind: 'ingredient', id: 'kure', label: 'kuře' }])[0].c[0];
   assert.equal(a.href, '#/surovina/kure');
 });
+
+test('Final: a single newline inside a paragraph is a line break', () => {
+  const p = toTree([t('A\nB')]);
+  assert.equal(p.length, 1);
+  assert.deepEqual(p[0].c.map((n) => n.t), ['text', 'br', 'text']);
+});
