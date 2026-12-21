@@ -16,7 +16,9 @@ Na 1,5 kg vepřových žeber.
 - [[med]] — 3 lžíce
 - olej — 2 lžíce
 - [[sojová omáčka|sójová omáčka]] — 1 lžíce
-- [[paprika]], [[zázvor]], [[chilli]] — 2 lžičky (místo grilovacího koření)
+- [[paprika]] — 2 lžičky (místo grilovacího koření)
+- [[zázvor]] — 2 lžičky (místo grilovacího koření)
+- [[chilli]] — 2 lžičky (místo grilovacího koření)
 - pepř nebo pepřové koření — 2 lžičky
 - [[hořčice|kremžská hořčice]] — 1 lžička
 - [[worcesterová omáčka]] — 1 lžička
