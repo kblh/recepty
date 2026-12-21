@@ -25,7 +25,6 @@ export function renderRecipe(route, store) {
   if (!r) return renderNotFound();
   prefs.addRecent(r.id);
   const types = r.tags.map((t) => store.typeById.get(t)).filter(Boolean);
-  const course = types.find((t) => t.family === 'course');
   const url = safeUrl(r.url), video = safeUrl(r.video);
 
   const ingredients = r.ingredients.length ? el('section', { class: 'panel ingredients', 'aria-labelledby': 'h-suroviny' },
@@ -41,7 +40,7 @@ export function renderRecipe(route, store) {
     video ? el('a', { class: 'btn-outline', href: video, target: '_blank', rel: 'noopener noreferrer' }, 'Video') : null) : null;
 
   return el('div', { class: 'page page--detail' },
-    renderHeader({ left: backLink('#/', 'Zpět na seznam receptů'), center: el('p', { class: 'eyebrow' }, course ? course.name : 'Recept'), right: [favoriteButton(r.id)] }),
+    renderHeader({ left: backLink('#/', 'Zpět na seznam receptů'), right: [favoriteButton(r.id)] }),
     el('section', { class: 'hero hero--detail' }, courseIcon(r.tags, { size: 72, fallback: sunburst }),
       el('h1', {}, r.name),
       types.length ? el('div', { class: 'tag-row tag-row--center' }, types.map((t) => tagChip(t, 'tag', 'a', { href: routeHref({ name: 'type', id: t.id }) }))) : null),
