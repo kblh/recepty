@@ -185,12 +185,19 @@ a.tag { min-height: 44px; }
 .tab[aria-selected="true"] { color: var(--fg1); border-bottom-color: var(--deco); }
 .tab-panel { display: flex; flex-direction: column; gap: 24px; }
 .controls { display: flex; flex-direction: column; gap: 16px; }
-.filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.filter-btn { display: inline-flex; align-items: center; gap: 8px; }
-.filter-btn svg { transition: transform .15s; }
-.filter-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
-.filter-panel .chips { flex-wrap: wrap; overflow: visible; margin: 0; padding: 2px 0; }
+.filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.filter-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.filter-btn__text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filter-btn svg { flex: none; }
+.sheet { border: 0; padding: 0; background: var(--bg); color: var(--fg1); width: 100%; max-width: 100%; max-height: 80vh; margin: auto 0 0; border-radius: 20px 20px 0 0; overflow: hidden; flex-direction: column; }
+.sheet[open] { display: flex; }
+.sheet::backdrop { background: rgb(0 0 0 / .55); }
+.sheet__head { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 8px 20px; border-bottom: 1px solid var(--border-strong); }
+.sheet__head h2 { font-size: 24px; }
+.sheet__body { overflow-y: auto; padding: 16px 20px 24px; }
+.sheet .chips { flex-wrap: wrap; overflow: visible; margin: 0; padding: 2px 0; }
+@media (min-width: 640px) { .sheet { width: 560px; margin: auto; border-radius: 20px; border: 1px solid var(--border-strong); } }
+body:has(.sheet[open]) { overflow: hidden; }
 .sort { display: flex; align-items: center; gap: 10px; margin-top: -8px; font-size: 14px; color: var(--fg2); }
 .sort__select { height: 44px; padding: 0 12px; border-radius: var(--radius-input); border: 1px solid var(--border-strong); background: var(--card); color: var(--fg1); font: 400 15px var(--font-body); }
-@media (prefers-reduced-motion: reduce) { .filter-btn svg { transition: none; } }
 .tab-panel:focus-visible { outline-offset: 4px; }

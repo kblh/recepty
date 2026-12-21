@@ -68,29 +68,29 @@ export function renderHome(route, store) {
     recent: () => listOf(prefs.getRecent()),
   };
 
-  // Filters: two buttons; the full list of options only opens on click.
-  let open = null;
+  // Filters: two buttons side by side; the options open in a sheet (bottom sheet on phones, centered on desktop).
   const filters = el('div', { class: 'filters' });
   function renderFilters(focusKey) {
-    const btn = (g) => {
-      const sel = state[g.key], isOpen = open === g.key;
+    filters.replaceChildren(el('div', { class: 'filter-row' }, ...groups.map((g) => {
+      const sel = state[g.key];
       return el('button', {
-        type: 'button', class: `chip filter-btn ${sel ? 'btn-filled' : 'btn-outline'}`, 'data-group': g.key,
-        'aria-expanded': String(isOpen), 'aria-controls': `filter-${g.key}`,
-        onclick: () => { open = isOpen ? null : g.key; renderFilters(g.key); },
-      }, el('span', {}, sel ? store.typeById.get(sel).name : g.all), iconChevron());
-    };
-    const g = groups.find((x) => x.key === open);
-    filters.replaceChildren(...[
-      el('div', { class: 'filter-row' }, ...groups.map(btn)),
-      g ? el('div', { class: 'filter-panel', id: `filter-${g.key}` },
-        chipRow(g.label, g.all, g.types, state[g.key], (id) => { state[g.key] = id; open = null; renderFilters(g.key); update(); })) : null,
-    ].filter(Boolean));
+        type: 'button', class: `chip filter-btn ${sel ? 'btn-filled' : 'btn-outline'}`, 'aria-haspopup': 'dialog', 'data-group': g.key,
+        onclick: () => openSheet(g),
+      }, el('span', { class: 'filter-btn__text' }, sel ? store.typeById.get(sel).name : g.all), iconChevron());
+    })));
     if (focusKey) filters.querySelector(`[data-group="${focusKey}"]`)?.focus();
   }
-  filters.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && open) { const k = open; open = null; renderFilters(k); }
-  });
+  function openSheet(g) {
+    const dlg = el('dialog', { class: 'sheet', 'aria-labelledby': `sheet-${g.key}` },
+      el('div', { class: 'sheet__head' }, el('h2', { id: `sheet-${g.key}` }, g.label),
+        el('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Zavřít', onclick: () => dlg.close() }, iconClose())),
+      el('div', { class: 'sheet__body' },
+        chipRow(g.label, g.all, g.types, state[g.key], (id) => { state[g.key] = id; dlg.close(); renderFilters(g.key); update(); })));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // click on the backdrop
+    dlg.addEventListener('close', () => dlg.remove());
+    document.body.append(dlg);
+    dlg.showModal();
+  }
 
   const panel = el('div', { class: 'tab-panel', role: 'tabpanel', tabindex: '0' });
   function renderPanel() {
