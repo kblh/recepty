@@ -8,6 +8,7 @@ import { renderCooking } from './views/cooking.js';
 import { loadStore } from './store.js';
 import { initTheme } from './theme.js';
 import { registerSw } from './sw-register.js';
+import { createWakeLockController } from './wake-lock.js';
 import { el } from './ui/dom.js';
 import { renderHeader } from './ui/header.js';
 
@@ -38,4 +39,17 @@ async function main() {
   });
   registerSw({ onUpdate: (apply) => apply() });
 }
+
+// Keep the screen on while the app is open (Screen Wake Lock; silently skipped where unsupported or refused).
+function initWakeLock() {
+  if (!('wakeLock' in navigator)) return;
+  const wake = createWakeLockController({
+    request: () => navigator.wakeLock.request('screen'),
+    isVisible: () => document.visibilityState === 'visible',
+  });
+  document.addEventListener('visibilitychange', () => wake.onVisible()); // the system drops the lock on hide
+  wake.enable();
+}
+
 main();
+initWakeLock();
