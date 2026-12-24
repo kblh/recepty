@@ -1,5 +1,5 @@
 // localStorage-backed preferences. Every access is guarded: private mode / blocked storage never throws.
-const K = { theme: 'receptar.theme', favorites: 'receptar.favorites', cooking: 'receptar.cooking.', recent: 'receptar.recent' };
+const K = { theme: 'receptar.theme', favorites: 'receptar.favorites', cooking: 'receptar.cooking.', recent: 'receptar.recent', last: 'receptar.lastRecipe' };
 const MAX_RECENT = 12;
 
 export function createPrefs(storage) {
@@ -25,6 +25,9 @@ export function createPrefs(storage) {
     },
     getRecent: recent,
     addRecent(id) { set(K.recent, JSON.stringify([id, ...recent().filter((x) => x !== id)].slice(0, MAX_RECENT))); },
+    // Hash of the recipe detail (or cooking mode) the user is on; null once they leave it.
+    getLastRecipeHash() { const h = get(K.last); return h && /^#\/recept\/[^/]+(\/vareni)?$/.test(h) ? h : null; },
+    setLastRecipeHash(h) { try { if (h) storage?.setItem(K.last, h); else storage?.removeItem(K.last); } catch { /* ignore */ } },
     getCookingStep(id) { const n = Number.parseInt(get(K.cooking + id) ?? '', 10); return Number.isInteger(n) && n >= 0 ? n : 0; },
     setCookingStep(id, n) { set(K.cooking + id, String(n)); },
   };

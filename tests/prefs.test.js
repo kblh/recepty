@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createPrefs } from '../public/app/prefs.js';
 
-const memory = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) }; };
+const memory = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; };
 const broken = { getItem() { throw new Error('denied'); }, setItem() { throw new Error('denied'); } };
 
 test('theme, favorites and cooking step persist', () => {
@@ -42,4 +42,13 @@ test('recent recipes: newest first, deduplicated, capped at 12', () => {
   s.setItem('receptar.recent', '{oops');
   assert.deepEqual(p.getRecent(), []);
   assert.doesNotThrow(() => createPrefs(broken).addRecent('a'));
+});
+test('last recipe hash persists, validates and clears', () => {
+  const s = memory(); const p = createPrefs(s);
+  assert.equal(p.getLastRecipeHash(), null);
+  p.setLastRecipeHash('#/recept/abc'); assert.equal(createPrefs(s).getLastRecipeHash(), '#/recept/abc');
+  p.setLastRecipeHash('#/recept/abc/vareni'); assert.equal(p.getLastRecipeHash(), '#/recept/abc/vareni');
+  s.setItem('receptar.lastRecipe', 'javascript:x'); assert.equal(p.getLastRecipeHash(), null);
+  p.setLastRecipeHash('#/recept/abc'); p.setLastRecipeHash(null); assert.equal(p.getLastRecipeHash(), null);
+  assert.doesNotThrow(() => createPrefs(broken).setLastRecipeHash('#/recept/a'));
 });

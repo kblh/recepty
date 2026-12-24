@@ -9,6 +9,7 @@ import { loadStore } from './store.js';
 import { initTheme } from './theme.js';
 import { registerSw } from './sw-register.js';
 import { createWakeLockController } from './wake-lock.js';
+import { prefs } from './prefs.js';
 import { el } from './ui/dom.js';
 import { renderHeader } from './ui/header.js';
 
@@ -25,7 +26,13 @@ async function main() {
   let store;
   try { store = await loadStore(); }
   catch (e) { root.replaceChildren(el('p', { class: 'page' }, 'Data se nepodařilo načíst.')); console.error(e); return; }
+  // Reopen where the user left off (e.g. a PWA relaunch drops the hash).
+  if (!location.hash || location.hash === '#' || location.hash === '#/') {
+    const last = prefs.getLastRecipeHash();
+    if (last) history.replaceState(null, '', last);
+  }
   startRouter((route) => {
+    prefs.setLastRecipeHash(route.name === 'recipe' || route.name === 'cooking' ? location.hash : null);
     const view = views[route.name] ?? placeholder;
     root.replaceChildren(view(route, store));
     window.scrollTo(0, 0);
